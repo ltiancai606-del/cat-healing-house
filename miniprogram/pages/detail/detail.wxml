@@ -1,0 +1,69 @@
+<view class="page-pad" wx:if="{{pet}}">
+  <view class="banner" wx:if="{{bannerText}}">
+    <image class="banner-icon" src="/assets/heart.svg" mode="aspectFit" />
+    <view class="banner-text">{{bannerText}}</view>
+  </view>
+
+  <view class="bigart">
+    <view class="bigart-inner">
+      <image wx:if="{{pet.coverUrl}}" class="bigart-img" src="{{fileBase + pet.coverUrl}}" mode="aspectFill" />
+      <image wx:else class="bigart-img" src="{{pet.kind === 'dog' ? '/assets/dog.svg' : '/assets/cat.svg'}}" mode="aspectFit" />
+    </view>
+  </view>
+
+  <view class="between">
+    <view class="h2">{{pet.name}} <text class="muted" style="font-size:26rpx">{{pet.sex}}</text></view>
+    <text class="status-badge {{pet.adoptionStatus==='待领养'?'status-available':pet.adoptionStatus==='已领养'?'status-adopted':'status-processing'}}">{{pet.adoptionStatus==='待领养'?'● ':pet.adoptionStatus==='已领养'?'♥ ':'◔ '}}{{pet.adoptionStatus}}</text>
+  </view>
+
+  <view class="tag-row">
+    <text class="chip" wx:if="{{pet.breed}}">{{pet.breed}}</text>
+    <text class="chip">{{pet.age}}</text>
+    <text class="chip">{{pet.care || '疫苗与绝育见说明'}}</text>
+  </view>
+
+  <view class="section-title"><text class="h3">关于这个小家伙</text></view>
+  <view class="detail-text">{{pet.desc}}。{{pet.health}}</view>
+
+  <view class="panel" wx:if="{{pet.adoption}}">
+    <view class="muted">已经拥有一个家</view>
+    <view class="h3" style="margin:8rpx 0">和「{{pet.adoption.adopterNickname}}」一起生活</view>
+    <view class="muted">领养于 {{pet.adoption.adoptionDate}}</view>
+  </view>
+  <block wx:else>
+    <view class="section-title"><text class="h3">期待怎样的家</text></view>
+    <view class="detail-text">{{pet.requirements}}</view>
+  </block>
+
+  <view class="section-title">
+    <text class="h3">{{pet.adoptionStatus === '已领养' ? '近况与领养记录' : '它的近况'}}</text>
+    <view class="more-btn" bindtap="goAllUpdates">全部 ›</view>
+  </view>
+  <view class="muted">按时间倒序展示最新记录</view>
+
+  <view class="timeline" wx:if="{{pet.timeline.length}}">
+    <view wx:for="{{pet.timeline}}" wx:key="id" wx:if="{{index < 2}}" class="timeline-item">
+      <view class="muted">{{item.time}}</view>
+      <view style="font-weight:600;margin:4rpx 0">{{item.kind}} <text class="muted" style="font-weight:normal">· {{item.by}}</text></view>
+      <view class="detail-text" wx:if="{{item.text}}">{{item.text}}</view>
+
+      <view wx:if="{{item.images.length}}" class="media-grid {{item.images.length === 1 ? 'cols-1' : (item.images.length === 2 ? 'cols-2' : 'cols-3')}}">
+        <image wx:for="{{item.images}}" wx:for-item="img" wx:key="url"
+          class="media-photo" src="{{img.fullUrl}}" mode="aspectFill"
+          data-urls="{{item.imageUrls}}" data-current="{{img.fullUrl}}" bindtap="previewPhoto" />
+      </view>
+
+      <view wx:for="{{item.videos}}" wx:for-item="vid" wx:key="url" class="media-video-box">
+        <view class="media-video-head">
+          <text>{{vid.name || '近况视频'}}</text>
+          <text class="media-video-tag">▶ 视频</text>
+        </view>
+        <video class="media-video" src="{{vid.fullUrl}}" controls object-fit="contain"></video>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="muted" style="padding:20rpx 0">暂无近况记录。</view>
+
+  <view wx:if="{{pet.adoptionStatus === '待领养'}}" class="btn-primary" bindtap="goApply">我想领养它</view>
+  <view wx:else class="btn-secondary" bindtap="goAllUpdates">看看它的新生活</view>
+</view>

@@ -1,0 +1,65 @@
+<view class="page-pad">
+  <view class="eyebrow">LITTLE MOMENTS</view>
+  <view class="h2" style="margin:10rpx 0 6rpx">近况手记</view>
+  <view class="muted">陪伴的日常，一页一页记下来。</view>
+  <view class="btn-secondary" bindtap="toggleForm">{{showForm ? '收起记录表单' : '记录近况（支持照片 / 视频）'}}</view>
+
+  <view class="panel" wx:if="{{showForm}}">
+    <view class="h3" style="margin-bottom:10rpx">写一篇近况手记</view>
+    <view class="muted">普通近况允许相册上传照片或视频，不替代月度现场视频回访。</view>
+    <picker mode="selector" range="{{petNames}}" bindchange="onPickPet">
+      <view class="input-box">选择宠物：{{selectedPetName || '请选择'}} ▾</view>
+    </picker>
+    <textarea class="input-box" style="height:130rpx" placeholder="记录今天的小事…" value="{{noteText}}" bindinput="onNoteInput" />
+    <picker mode="selector" range="{{visOptions}}" bindchange="onPickVis">
+      <view class="input-box">可见范围：{{noteVis}} ▾</view>
+    </picker>
+    <view class="btn-secondary" bindtap="chooseNoteMedia">添加照片或视频（已选 {{noteFiles.length}} 个）</view>
+    <view class="btn-primary" bindtap="submitNote">提交近况</view>
+  </view>
+
+  <view class="search-pill">
+    <text style="color:#666">⌕</text>
+    <input placeholder="输入宠物名字筛选（宠物较多时可快速定位）…" value="{{searchKw}}" bindinput="onSearchInput" />
+    <text wx:if="{{searchKw}}" class="clear-x" bindtap="clearSearch">×</text>
+  </view>
+
+  <scroll-view scroll-x class="chips-scroll">
+    <view class="chip chip-inline {{petId === 'all' ? 'on' : ''}}" data-id="all" bindtap="setFilter">全部伙伴</view>
+    <view wx:for="{{filteredPets}}" wx:key="id"
+      class="chip chip-inline {{petId === item.id ? 'on' : ''}}"
+      data-id="{{item.id}}" bindtap="setFilter">{{item.name}}</view>
+  </scroll-view>
+
+  <view class="section-title">
+    <text class="h3">{{sectionLabel}}</text>
+    <text class="muted">共 {{displayUpdates.length}} 条 · 时间倒序</text>
+  </view>
+
+  <view class="timeline" wx:if="{{displayUpdates.length}}">
+    <view wx:for="{{displayUpdates}}" wx:key="id" class="timeline-item">
+      <view class="muted">{{item.time}}</view>
+      <view style="margin:6rpx 0">
+        <text class="badge" style="margin-right:10rpx">{{item.petName}}</text>
+        <text style="font-weight:600">{{item.kind}}</text>
+        <text class="muted"> · {{item.by}}</text>
+      </view>
+      <view style="line-height:1.8" wx:if="{{item.text}}">{{item.text}}</view>
+
+      <view wx:if="{{item.images.length}}" class="media-grid {{item.images.length === 1 ? 'cols-1' : (item.images.length === 2 ? 'cols-2' : 'cols-3')}}">
+        <image wx:for="{{item.images}}" wx:for-item="img" wx:key="url"
+          class="media-photo" src="{{img.fullUrl}}" mode="aspectFill"
+          data-urls="{{item.imageUrls}}" data-current="{{img.fullUrl}}" bindtap="previewPhoto" />
+      </view>
+
+      <view wx:for="{{item.videos}}" wx:for-item="vid" wx:key="url" class="media-video-box">
+        <view class="media-video-head">
+          <text>{{vid.name || '近况视频'}}</text>
+          <text class="media-video-tag">▶ 视频</text>
+        </view>
+        <video class="media-video" src="{{vid.fullUrl}}" controls object-fit="contain"></video>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="muted" style="text-align:center;padding:50rpx 0">没有找到匹配该宠物名字的近况，换个名字试试。</view>
+</view>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220">
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M-1 1L8 10M-3-3L8 8" stroke="#777" stroke-width=".45" opacity=".35"/>
+    </pattern>
+  </defs>
+  <g fill="none" stroke="#55564e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37 192Q104 201 203 191M48 194l12-5m5 9 14-7m81 6 13-5" stroke="#aaa"/>
+    <path d="M94 112Q70 147 77 188L157 189Q169 158 146 116" fill="url(#hatch)"/>
+    <path d="M158 179q56 14 36-26q-8-12-16-5q-6 5 4 16q7 12-22 5"/>
+    <path d="M72 65L67 23Q72 16 99 46Q119 38 140 46L172 20L166 73Q180 105 156 121Q124 140 88 119Q60 102 72 65Z" fill="#f8f7f0"/>
+    <path d="M77 55l-2-22 16 17m58 1 16-20-4 29M88 82q10-9 17 0m34 0q9-9 16 0m-40 13 7 5 6-6-13 1m7 6v9m0-1q-8 8-14-1m14 1q7 8 14-1M74 97l-26-5m28 12-27 3m112-9 28-7m-26 14 25 3M97 137l-5 48m47-48 7 48m-57 1h17m23 0h18"/>
+    <path d="M107 47l5 13m9-15 1 13m12-12-4 13" stroke-width="3"/>
+    <path d="M72 66L69 24M74 116q40 27 81 8M78 190l78 2" opacity=".3" transform="translate(2 1)"/>
+  </g>
+</svg>

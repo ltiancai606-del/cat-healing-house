@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "领养意向",
+  "usingComponents": {
+    "pencil-modal": "/components/pencil-modal/pencil-modal"
+  }
+}

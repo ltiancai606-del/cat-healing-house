@@ -1,0 +1,19 @@
+{
+  "name": "cat-healing-house-server",
+  "version": "3.1.0",
+  "description": "猫的治愈馆统一后端服务（支持本地开发与微信云托管 MySQL + COS 部署）",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "test:e2e": "node scripts/e2e-verify.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "jszip": "^3.10.1",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.0"
+  }
+}

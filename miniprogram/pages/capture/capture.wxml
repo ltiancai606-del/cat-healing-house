@@ -1,0 +1,17 @@
+<view class="page-pad">
+  <view class="between">
+    <view class="h2">一起，报个平安</view>
+    <text class="badge">现场拍摄</text>
+  </view>
+  <view class="muted" style="margin-top:8rpx">请领养人本人与宠物共同出镜，录制 10 秒实时视频。</view>
+
+  <view class="camera-frame">
+    <camera device-position="front" flash="off" style="width:100%;height:560rpx"></camera>
+  </view>
+
+  <view class="timer-text">{{seconds < 10 ? '0' + seconds : seconds}} <text class="muted" style="font-size:28rpx">/ 10 秒</text></view>
+  <view class="btn-primary" bindtap="startRecord" wx:if="{{!recording && !videoPath}}">开始录制（10秒）</view>
+  <view class="btn-secondary" bindtap="startRecord" wx:if="{{videoPath}}">重新拍摄</view>
+  <view class="btn-primary" bindtap="submitVideo" wx:if="{{videoPath}}">确认提交</view>
+  <view class="muted" style="margin-top:20rpx">只支持现场录制，不提供相册选取。</view>
+</view>

@@ -1,0 +1,18 @@
+<view class="pm-mask" wx:if="{{visible}}" bindtap="onMaskTap">
+  <view class="pm-dialog" catchtap="noop">
+    <view class="pm-head">
+      <view class="pm-title">{{title}}</view>
+      <view class="pm-close" wx:if="{{showClose}}" bindtap="onClose">×</view>
+    </view>
+    <scroll-view scroll-y class="pm-scroll">
+      <slot></slot>
+    </scroll-view>
+    <view class="pm-foot">
+      <view class="pm-btn-row" wx:if="{{cancelText}}">
+        <view class="pm-btn pm-btn-secondary" bindtap="onCancel">{{cancelText}}</view>
+        <view class="pm-btn pm-btn-primary" bindtap="onConfirm">{{confirmText}}</view>
+      </view>
+      <view wx:else class="pm-btn pm-btn-primary" bindtap="onConfirm">{{confirmText}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,74 @@
+<view class="page-pad">
+  <view class="eyebrow">A LITTLE CHECK-IN</view>
+  <view class="h2" style="margin:12rpx 0">{{petName ? petName + '的' : ''}}平安日历</view>
+  <view class="muted">领养第一年，共12期。点击下方任意一期可查看原视频、审核情况或重新提交。</view>
+
+  <view class="section-title">
+    <text class="h3">这一年的约定</text>
+    <text class="muted">点击切换各期</text>
+  </view>
+  <view class="cal-grid">
+    <view wx:for="{{tasks}}" wx:key="id"
+      class="cal-item {{item.statusCls}} {{selectedTask && selectedTask.id === item.id ? 'selected' : ''}}"
+      data-index="{{index}}" bindtap="selectPeriod">
+      <view class="cal-period">{{item.periodLabel}}</view>
+      <view class="cal-state">{{item.statusText}}</view>
+    </view>
+  </view>
+
+  <!-- 选中期数的详情面板（查看原视频、审核状态、审核意见、未通过重拍按钮） -->
+  <view class="panel" wx:if="{{selectedTask}}">
+    <view class="between">
+      <view class="h3">{{selectedTask.periodLabel}}回访</view>
+      <text class="status-badge {{selectedTask.badgeCls}}">{{selectedTask.statusText}}</text>
+    </view>
+    <view class="muted" style="margin-top:8rpx">回访周期：{{selectedTask.startDate}} — {{selectedTask.endDate}}</view>
+
+    <!-- 有提交视频：第1期审核通过 / 第2期审核不通过 / 第3期审核中 -->
+    <block wx:if="{{selectedTask.latestSub}}">
+      <view class="muted" style="margin-top:6rpx">提交时间：{{selectedTask.latestSub.submittedAt}}</view>
+      <view class="media-video-box">
+        <view class="media-video-head">
+          <text>已提交的 10 秒现场回访原视频</text>
+          <text class="media-video-tag">▶ 原视频</text>
+        </view>
+        <video class="media-video" src="{{selectedTask.latestSub.fullVideoUrl}}" controls object-fit="contain"></video>
+      </view>
+
+      <view wx:if="{{selectedTask.status === '已通过'}}" class="reason-box pass">
+        <view style="font-weight:600">审核情况：审核通过 ✓</view>
+        <view style="margin-top:6rpx">{{selectedTask.latestSub.reason || '本期回访已审核通过，感谢用心照顾。'}}</view>
+      </view>
+
+      <block wx:elif="{{selectedTask.status === '已退回'}}">
+        <view class="reason-box reject">
+          <view style="font-weight:600">审核情况：审核不通过（请重新提交）</view>
+          <view style="margin-top:6rpx">退回原因：{{selectedTask.latestSub.reason || '请保持人宠同框并重新现场拍摄。'}}</view>
+        </view>
+        <view class="btn-primary" bindtap="goCapture">重新现场拍摄并提交</view>
+      </block>
+
+      <view wx:elif="{{selectedTask.status === '待审核'}}" class="reason-box">
+        <view style="font-weight:600">审核情况：审核中</view>
+        <view style="margin-top:6rpx">视频已提交，管理人员正在核对，请耐心等待审核结果。</view>
+      </view>
+    </block>
+
+    <!-- 尚未提交视频：待提交 / 逾期未提交 / 未开始 -->
+    <block wx:else>
+      <view wx:if="{{selectedTask.status === '未开始'}}" class="reason-box">
+        <view style="font-weight:600">状态：未开始</view>
+        <view style="margin-top:6rpx">尚未到本期回访时间，请在 {{selectedTask.startDate}} 起进入录制并提交。</view>
+      </view>
+      <block wx:else>
+        <view class="reason-box">
+          <view style="font-weight:600">状态：{{selectedTask.statusText}}</view>
+          <view style="margin-top:6rpx">请本人与宠物共同出镜，在小程序现场拍摄 10 秒实时视频。</view>
+        </view>
+        <view class="btn-primary" bindtap="goCapture">现在现场拍摄</view>
+      </block>
+    </block>
+  </view>
+
+  <view class="muted" style="margin-top:24rpx">回访视频仅你和管理人员可见。普通近况照片不能代替本月回访。</view>
+</view>

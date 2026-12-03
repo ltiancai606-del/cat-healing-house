@@ -1,0 +1,45 @@
+<view class="page-pad">
+  <view class="eyebrow">FIELD NOTES / 宠物档案管理</view>
+  <view class="h2" style="margin:12rpx 0">认识一位新朋友</view>
+  <view class="muted">先拍张照片，名字可以慢慢想。</view>
+
+  <form bindsubmit="onFormSubmit">
+    <view class="upload-box" bindtap="choosePhoto">
+      <view style="font-size:44rpx">＋</view>
+      <view style="margin:6rpx 0">拍照 / 从相册选择（已上传 {{photos.length}} 张）</view>
+      <view class="muted">宠物档案照片允许相册上传</view>
+    </view>
+
+    <view class="field-label">种类 *</view>
+    <radio-group name="kind" style="display:flex;gap:48rpx;margin-top:12rpx">
+      <label><radio value="cat" checked color="#343432" /> 猫</label>
+      <label><radio value="dog" color="#343432" /> 狗</label>
+    </radio-group>
+
+    <view class="field-label">名字（未命名可先保存草稿）</view>
+    <input class="input-box" name="name" placeholder="宠物名字" />
+
+    <view class="field-label">品种</view>
+    <input class="input-box" name="breed" placeholder="例如：狸花猫 / 橘猫 / 柯基犬（选填）" />
+
+    <view class="field-label">性别</view>
+    <input class="input-box" name="sex" placeholder="公 / 母 / 未知" />
+
+    <view class="field-label">估计年龄</view>
+    <input class="input-box" name="age" placeholder="例如：约8个月" />
+
+    <view class="field-label">疫苗、驱虫及绝育情况</view>
+    <input class="input-box" name="care" placeholder="未知可说明待检查" />
+
+    <view class="field-label">性格与健康记录（发布必填）</view>
+    <textarea class="input-box" name="desc"  placeholder="今天遇见它时…" />
+
+    <view class="field-label">领养要求（发布必填）</view>
+    <textarea class="input-box" name="requirements"  placeholder="希望为它找到怎样的家…" />
+
+    <view style="display:flex;gap:20rpx;margin-top:16rpx">
+      <button form-type="submit" data-publish="0" bindtap="setPublishFlag" class="btn-secondary" style="flex:1">保存草稿</button>
+      <button form-type="submit" data-publish="1" bindtap="setPublishFlag" class="btn-primary" style="flex:1">确认发布</button>
+    </view>
+  </form>
+</view>

@@ -1,0 +1,126 @@
+<view class="page-pad" wx:if="{{me}}">
+  <view class="row" style="margin-bottom:32rpx">
+    <view class="avatar-circle">
+      <image class="avatar-img" src="/assets/cat.svg" mode="aspectFit" />
+    </view>
+    <view>
+      <view class="h2">{{me.nickname}}的手账</view>
+      <view class="muted" style="margin:6rpx 0">
+        用户ID：{{me.id}}
+        <text style="text-decoration:underline;margin-left:14rpx;color:#343432" bindtap="copyUid">复制</text>
+      </view>
+      <text class="badge">{{me.isManager ? '工作人员' : '普通用户'}}</text>
+    </view>
+  </view>
+
+  <view class="panel" wx:if="{{me.adoptions.length}}">
+    <view class="between">
+      <view class="h3">{{me.adoptions[0].petName}}的本月回访</view>
+      <text class="badge">{{me.activeTask ? me.activeTask.status : '待查看'}}</text>
+    </view>
+    <view class="muted" style="margin-top:10rpx" wx:if="{{me.activeTask}}">
+      {{me.activeTask.periodLabel}} · {{me.activeTask.startDate}} — {{me.activeTask.endDate}}
+    </view>
+    <view class="btn-primary" bindtap="goVisit">去完成视频回访</view>
+  </view>
+  <view class="panel" wx:else>
+    <view class="h3">还没有领养的小伙伴</view>
+    <view class="muted" style="margin-top:8rpx">每一份陪伴，都从相遇开始。当前没有领养记录，也没有回访任务。</view>
+    <view class="btn-secondary" bindtap="goHome">去看看待领养宠物</view>
+  </view>
+
+  <view class="menu-row" bindtap="viewMyApps">
+    <text>我的领养申请</text><text class="muted">{{me.applicationCount}} 份</text>
+  </view>
+  <view class="menu-row" bindtap="viewMyAdoptions">
+    <text>我的领养</text><text class="muted">{{me.adoptions.length}} 只</text>
+  </view>
+  <view class="menu-row" bindtap="viewMyAgreements">
+    <text>我的领养协议</text><text class="muted">{{me.adoptions.length ? '查看' : '暂无'}}</text>
+  </view>
+  <view class="menu-row" bindtap="goUpdates">
+    <text>近况手记</text><text class="muted">记录近况</text>
+  </view>
+
+  <!-- 工作人员专属入口：宠物档案管理 -->
+  <block wx:if="{{me.isManager}}">
+    <view class="section-title"><text class="muted">工作人员入口</text></view>
+    <view class="menu-row" bindtap="goStaff">
+      <text>宠物档案管理</text><text class="muted">拍照建档</text>
+    </view>
+  </block>
+
+  <!-- 开发联调身份切换（正式云托管环境自动隐藏） -->
+  <view wx:if="{{showDevSwitch}}" class="panel" style="border-style:dashed;margin-top:40rpx">
+    <view class="muted">开发联调：切换测试身份（验证赋权与权限隔离）</view>
+    <view class="dev-grid">
+      <view class="dev-btn" data-uid="U100028" bindtap="switchDevUser">小林 · U100028(工作人员)</view>
+      <view class="dev-btn" data-uid="U100002" bindtap="switchDevUser">小陈 · U100002(待赋权测试)</view>
+      <view class="dev-btn" data-uid="U100001" bindtap="switchDevUser">小周 · U100001(已领养)</view>
+      <view class="dev-btn" data-uid="U100039" bindtap="switchDevUser">小王 · U100039(普通用户)</view>
+    </view>
+  </view>
+</view>
+
+<!-- 弹窗 1：我的领养申请 -->
+<pencil-modal
+  visible="{{appsModalVisible}}"
+  title="我的领养申请"
+  confirmText="关闭"
+  bind:close="closeModals"
+  bind:confirm="closeModals"
+>
+  <block wx:if="{{myAppsList.length}}">
+    <view class="modal-card" wx:for="{{myAppsList}}" wx:key="id">
+      <view class="between">
+        <text class="modal-card-title">{{item.petName}}</text>
+        <text class="badge">{{item.status}}</text>
+      </view>
+      <view class="muted" style="margin-top:10rpx">提交时间：{{item.createdAt}}</view>
+      <view class="muted" style="margin-top:6rpx" wx:if="{{item.auditReason}}">处理说明：{{item.auditReason}}</view>
+    </view>
+  </block>
+  <view wx:else class="modal-empty">暂无领养申请记录。<view>去「寻找伙伴」看看等待回家的小家伙吧。</view></view>
+</pencil-modal>
+
+<!-- 弹窗 2：我的领养（无记录提示） -->
+<pencil-modal
+  visible="{{emptyAdoptionVisible}}"
+  title="我的领养"
+  cancelText="关闭"
+  confirmText="去看看伙伴"
+  bind:close="closeModals"
+  bind:confirm="goHomeFromModal"
+>
+  <view class="modal-empty">
+    <view>暂无领养记录。</view>
+    <view style="margin-top:8rpx">提交领养意向并完成线下交接后，你的小伙伴就会出现在这里。</view>
+  </view>
+</pencil-modal>
+
+<!-- 弹窗 3：我的领养协议（支持点击预览协议原图） -->
+<pencil-modal
+  visible="{{agreementsModalVisible}}"
+  title="我的领养协议"
+  confirmText="关闭"
+  bind:close="closeModals"
+  bind:confirm="closeModals"
+>
+  <block wx:if="{{myAgreementsList.length}}">
+    <view class="modal-card" wx:for="{{myAgreementsList}}" wx:key="adoptionId">
+      <view class="between">
+        <text class="modal-card-title">{{item.petName}}的领养协议</text>
+        <text class="muted">{{item.adoptionDate}}</text>
+      </view>
+      <view class="muted" style="margin-top:6rpx">领养人：{{item.adopterNickname}}（仅本人与授权工作人员可见）</view>
+      <block wx:if="{{item.agreements.length}}">
+        <view class="agr-file-row" wx:for="{{item.agreements}}" wx:for-item="file" wx:key="id">
+          <view class="agr-file-name">📄 {{file.name}}</view>
+          <view class="agr-preview-btn" data-url="{{file.fullUrl}}" data-name="{{file.name}}" bindtap="previewAgreement">预览协议</view>
+        </view>
+      </block>
+      <view wx:else class="muted" style="margin-top:14rpx">领养协议暂未上传，管理人员归档后可在此查看。</view>
+    </view>
+  </block>
+  <view wx:else class="modal-empty">暂无已归档的领养协议。</view>
+</pencil-modal>

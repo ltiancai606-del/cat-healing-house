@@ -1,0 +1,12 @@
+.upload-box {
+  border: 2rpx dashed #838277;
+  min-height: 220rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 24rpx 0;
+  background: #eeede5;
+  padding: 24rpx;
+}

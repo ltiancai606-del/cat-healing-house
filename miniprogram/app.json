@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/detail/detail",
+    "pages/apply/apply",
+    "pages/updates/updates",
+    "pages/mine/mine",
+    "pages/visit/visit",
+    "pages/capture/capture",
+    "pages/staff/staff"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#faf9f5",
+    "navigationBarTitleText": "猫的治愈馆",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#faf9f5"
+  },
+  "tabBar": {
+    "color": "#8c8b83",
+    "selectedColor": "#343432",
+    "backgroundColor": "#faf9f5",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "寻找伙伴",
+        "iconPath": "assets/tabs/tab-home.png",
+        "selectedIconPath": "assets/tabs/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/updates/updates",
+        "text": "近况手记",
+        "iconPath": "assets/tabs/tab-book.png",
+        "selectedIconPath": "assets/tabs/tab-book-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tabs/tab-mine.png",
+        "selectedIconPath": "assets/tabs/tab-mine-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

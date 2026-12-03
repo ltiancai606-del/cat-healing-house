@@ -1,0 +1,12 @@
+{
+  "appid": "touristappid",
+  "projectname": "cat-healing-house-mp",
+  "compileType": "miniprogram",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false
+  },
+  "miniprogramRoot": "./"
+}

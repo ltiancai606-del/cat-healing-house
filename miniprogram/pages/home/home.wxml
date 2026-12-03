@@ -1,0 +1,55 @@
+<view class="page-pad">
+  <!-- 顶部置顶横幅：仅保留后台配置的纯主文案，无副文案 -->
+  <view class="banner" wx:if="{{bannerText}}">
+    <image class="banner-icon" src="/assets/heart.svg" mode="aspectFit" />
+    <view class="banner-text">{{bannerText}}</view>
+  </view>
+
+  <!-- Hero 区：严格还原原型字体、换行、牵挂手绘下划线与猫咪线稿 -->
+  <view class="hero">
+    <view class="eyebrow">MEET YOUR LITTLE FRIEND</view>
+    <view class="hero-title">
+      <view>给它一个家，</view>
+      <view>也给自己一份<text class="scribble">牵挂。</text></view>
+    </view>
+    <view class="hero-sub">有些相遇，值得慢慢等待。</view>
+    <image class="hero-art" src="/assets/cat.svg" mode="aspectFit" />
+  </view>
+
+  <!-- 底部划线搜索栏 -->
+  <view class="search-bar">
+    <text class="search-icon">⌕</text>
+    <input class="search-input" placeholder="找找它的名字…" value="{{search}}" bindinput="onSearch" />
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="chips">
+      <view wx:for="{{['全部','猫咪','狗狗']}}" wx:key="*this"
+        class="chip {{kind === item ? 'on' : ''}}"
+        data-val="{{item}}" bindtap="setKind">{{item}}</view>
+    </view>
+    <picker mode="selector" range="{{['全部','待领养','已领养']}}" bindchange="setStatus">
+      <view class="status-picker">{{status}} ▾</view>
+    </picker>
+  </view>
+
+  <!-- 双列手账微斜宠物卡片 -->
+  <view class="pet-grid" wx:if="{{pets.length}}">
+    <view wx:for="{{pets}}" wx:key="id"
+      class="pet-card {{index % 2 === 0 ? 'tilt-left' : 'tilt-right'}}"
+      data-id="{{item.id}}" bindtap="goDetail">
+      <view class="drawing">
+        <image wx:if="{{item.coverUrl}}" class="drawing-img" src="{{fileBase + item.coverUrl}}" mode="aspectFill" />
+        <image wx:else class="drawing-img" src="{{item.kind === 'dog' ? '/assets/dog.svg' : '/assets/cat.svg'}}" mode="aspectFit" />
+        <text class="status-badge card-status-float {{item.adoptionStatus==='待领养'?'status-available':item.adoptionStatus==='已领养'?'status-adopted':'status-processing'}}">{{item.adoptionStatus==='待领养'?'● ':item.adoptionStatus==='已领养'?'♥ ':'◔ '}}{{item.adoptionStatus}}</text>
+      </view>
+      <view class="pet-name">{{item.name}}</view>
+      <view class="pet-meta">{{item.sex}} · {{item.age}}{{item.breed ? " · " + item.breed : ""}}</view>
+      <view class="pet-desc">{{item.desc}}</view>
+    </view>
+  </view>
+  <view wx:else class="muted" style="text-align:center;padding:70rpx 0">没有找到这位小伙伴，换个名字试试。</view>
+
+  <view class="home-footer">每一个小生命，都值得被认真对待。</view>
+</view>

@@ -1,0 +1,109 @@
+<view class="page-pad">
+  <view class="eyebrow">A PROMISE, NOT JUST A FORM</view>
+  <view class="h2" style="margin:14rpx 0">让我们认识一下你</view>
+  <view class="muted">你正在申请领养 {{petName}}。提交后，管理人员会线下联系你。</view>
+
+  <form bindsubmit="onSubmit">
+    <view class="field-label">姓名 *</view>
+    <input class="input-box" name="realName" placeholder="你的真实姓名" />
+
+    <view class="field-label">领养人昵称 *</view>
+    <input class="input-box" name="adopterNickname" placeholder="确认领养后将公开展示" />
+
+    <view class="field-label">性别 *</view>
+    <radio-group name="sex" class="radio-group-cards" bindchange="onSexChange">
+      <label class="radio-card {{selectedSex === '男' ? 'checked' : ''}}">
+        <radio value="男" color="#343432" checked="{{selectedSex === '男'}}" /> 男
+      </label>
+      <label class="radio-card {{selectedSex === '女' ? 'checked' : ''}}">
+        <radio value="女" color="#343432" checked="{{selectedSex === '女'}}" /> 女
+      </label>
+    </radio-group>
+
+    <view class="field-label">联系电话 *</view>
+    <input class="input-box" name="phone" type="number" placeholder="方便联系你的手机号" />
+
+    <view class="field-label">微信号</view>
+    <input class="input-box" name="wechat" placeholder="选填" />
+
+    <view class="field-label">居住城市及区县 *</view>
+    <input class="input-box" name="cityDistrict" placeholder="例如：杭州 · 西湖区" />
+
+    <view class="field-label">工作情况与工作地点 *</view>
+    <input class="input-box" name="workInfo" placeholder="职业 / 工作所在区县" />
+
+    <view class="field-label">是否有自有房产 *</view>
+    <picker mode="selector" range="{{['是','否']}}" bindchange="onHouseChange">
+      <view class="input-box">{{hasOwnHouse}} ▾</view>
+    </picker>
+
+    <view class="field-label">当前居住形式 *</view>
+    <picker mode="selector" range="{{housingOptions}}" bindchange="onHousingChange">
+      <view class="input-box">{{housingType}} ▾</view>
+    </picker>
+
+    <view class="field-label">同住人员是否同意 *</view>
+    <picker mode="selector" range="{{consentOptions}}" bindchange="onConsentChange">
+      <view class="input-box">{{roommateConsent}} ▾</view>
+    </picker>
+
+    <view class="field-label">养宠经历 *</view>
+    <input class="input-box" name="petExperience" placeholder="没有经验可填写“无”" />
+
+    <view class="field-label">当前饲养宠物情况 *</view>
+    <input class="input-box" name="currentPets" placeholder="种类、数量；没有可填写“无”" />
+
+    <view class="field-label">日常照护安排 *</view>
+    <textarea class="input-box" name="dailyCarePlan" placeholder="陪伴时间、出差时如何照顾…" />
+
+    <view class="field-label">领养原因 *</view>
+    <textarea class="input-box" name="reason" placeholder="说说你和它的缘分…" />
+
+    <checkbox-group bindchange="onCheckChange">
+      <label class="check-row">
+        <checkbox value="visit" color="#343432" />
+        <text>我接受领养第一年每月在小程序现场拍摄并上传10秒人宠同框视频，供救助馆了解宠物生活与健康状况。</text>
+      </label>
+      <label class="check-row">
+        <checkbox value="notice" color="#343432" />
+        <view>我已阅读 <text class="link-text" catchtap="showNotice" data-type="adoption">《领养须知》</text> 及 <text class="link-text" catchtap="showNotice" data-type="privacy">《隐私与信息使用说明》</text>，确认填写真实，并知晓领养后昵称公开展示。</view>
+      </label>
+    </checkbox-group>
+
+    <view class="muted" style="margin-top:16rpx">资料仅用于领养沟通，联系方式不公开。</view>
+    <button form-type="submit" class="btn-primary">提交领养意向</button>
+  </form>
+</view>
+
+<!-- 领养须知 & 隐私说明 通用手绘弹窗 -->
+<pencil-modal
+  visible="{{noticeVisible}}"
+  title="{{noticeTitle}}"
+  confirmText="我已知晓"
+  bind:close="closeNotice"
+  bind:confirm="closeNotice"
+>
+  <view class="notice-section" wx:for="{{noticeSections}}" wx:key="heading">
+    <view class="notice-sec-title">{{item.heading}}</view>
+    <view class="notice-item" wx:for="{{item.items}}" wx:for-item="line" wx:key="*this">{{line}}</view>
+  </view>
+</pencil-modal>
+
+<!-- 提交成功 通用手绘弹窗 -->
+<pencil-modal
+  visible="{{successVisible}}"
+  title="心意，我们收到了"
+  confirmText="查看我的申请"
+  showClose="{{false}}"
+  closeOnMask="{{false}}"
+  bind:confirm="goMineAfterSubmit"
+>
+  <view class="success-body">
+    <view class="success-tick">✓</view>
+    <view class="success-line">您已成功提交领养「{{petName}}」的意向申请。</view>
+    <view class="success-line">工作人员将在 1–3 个工作日内通过电话或微信线下与您联系，请保持通讯畅通。</view>
+    <view class="success-badge-row">
+      <text class="badge">当前状态：待审核</text>
+    </view>
+  </view>
+</pencil-modal>

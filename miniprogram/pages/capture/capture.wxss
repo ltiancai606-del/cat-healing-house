@@ -1,0 +1,14 @@
+.camera-frame {
+  position: relative;
+  margin: 28rpx 0;
+  border: 2rpx solid #89887f;
+  background: #e8e7df;
+  padding: 14rpx;
+}
+.timer-text {
+  font-family: Georgia, serif;
+  font-size: 72rpx;
+  text-align: center;
+  margin: 24rpx 0;
+  color: #343432;
+}

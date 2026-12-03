@@ -1,0 +1,29 @@
+.search-pill {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  border: 2rpx solid #bdbbb0;
+  border-radius: 10rpx;
+  background: #fffefa;
+  padding: 14rpx 20rpx;
+  margin: 24rpx 0 18rpx;
+}
+.search-pill input {
+  flex: 1;
+  font-size: 26rpx;
+}
+.clear-x {
+  font-size: 34rpx;
+  color: #888880;
+  padding: 0 8rpx;
+  line-height: 1;
+}
+.chips-scroll {
+  white-space: nowrap;
+  width: 100%;
+  padding: 4rpx 0 12rpx;
+}
+.chip-inline {
+  display: inline-block;
+  margin-right: 16rpx;
+}

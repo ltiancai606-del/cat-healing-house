@@ -1,0 +1,46 @@
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14rpx;
+  margin-top: 24rpx;
+}
+.cal-item {
+  padding: 16rpx 6rpx;
+  text-align: center;
+  border: 2rpx solid #d2d0c7;
+  border-radius: 10rpx;
+  font-size: 22rpx;
+  color: #88877f;
+  background: #fffefa;
+}
+.cal-item.st-pass { background: #eef5f2; border-color: #2d5a4c; color: #2d5a4c; }
+.cal-item.st-reject { background: #fdf0ef; border-color: #9e3b33; color: #9e3b33; }
+.cal-item.st-pending { background: #fcf3ec; border-color: #b86b35; color: #b86b35; }
+.cal-item.st-todo { border: 3rpx dashed #555555; color: #343432; }
+.cal-item.selected {
+  box-shadow: 0 0 0 4rpx rgba(52, 52, 50, 0.22);
+  border-width: 3rpx;
+  border-color: #343432;
+  font-weight: 700;
+}
+.cal-period { font-size: 24rpx; font-weight: 600; }
+.cal-state { font-size: 20rpx; margin-top: 6rpx; }
+.reason-box {
+  margin-top: 16rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 8rpx;
+  font-size: 25rpx;
+  line-height: 1.65;
+  background: #f5f4ee;
+  border-left: 6rpx solid #666660;
+}
+.reason-box.reject {
+  background: #fdf0ef;
+  border-left-color: #9e3b33;
+  color: #7c2923;
+}
+.reason-box.pass {
+  background: #eef5f2;
+  border-left-color: #2d5a4c;
+  color: #23473c;
+}

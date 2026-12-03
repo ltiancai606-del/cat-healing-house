@@ -1,0 +1,86 @@
+.radio-group-cards {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 12rpx;
+}
+.radio-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 18rpx 20rpx;
+  border: 2rpx solid #c3c1b7;
+  border-radius: 10rpx;
+  background: #fffefa;
+  font-size: 28rpx;
+}
+.radio-card.checked {
+  background: #343432;
+  color: #ffffff;
+  border-color: #343432;
+}
+.check-row {
+  display: flex;
+  gap: 16rpx;
+  align-items: flex-start;
+  font-size: 24rpx;
+  margin-top: 26rpx;
+  line-height: 1.65;
+}
+.link-text {
+  color: #2d5a4c;
+  text-decoration: underline;
+  font-weight: 600;
+}
+.notice-section {
+  margin-bottom: 28rpx;
+}
+.notice-section:last-child {
+  margin-bottom: 8rpx;
+}
+.notice-sec-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2c2c2a;
+  border-left: 6rpx solid #343432;
+  padding-left: 14rpx;
+  margin-bottom: 14rpx;
+  line-height: 1.4;
+}
+.notice-item {
+  font-size: 26rpx;
+  line-height: 1.75;
+  color: #44443f;
+  text-align: left;
+  margin-bottom: 12rpx;
+}
+.notice-item:last-child {
+  margin-bottom: 0;
+}
+.success-body {
+  text-align: center;
+  padding: 12rpx 8rpx 8rpx;
+}
+.success-tick {
+  width: 96rpx;
+  height: 96rpx;
+  line-height: 92rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 50%;
+  border: 3rpx solid #2d5a4c;
+  color: #2d5a4c;
+  font-size: 54rpx;
+  background: #eef5f2;
+}
+.success-line {
+  font-size: 27rpx;
+  line-height: 1.8;
+  color: #343432;
+  margin-bottom: 12rpx;
+  text-align: left;
+}
+.success-badge-row {
+  margin: 20rpx 0 8rpx;
+  text-align: left;
+}

@@ -1,0 +1,30 @@
+.bigart {
+  border: 2rpx solid #aaaaaa;
+  padding: 14rpx;
+  background: #ffffff;
+  transform: rotate(-1deg);
+  margin-bottom: 42rpx;
+}
+.bigart-inner {
+  background: #efeee8;
+  height: 440rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.bigart-img {
+  width: 100%;
+  height: 100%;
+}
+.tag-row {
+  display: flex;
+  gap: 14rpx;
+  flex-wrap: wrap;
+  margin: 22rpx 0;
+}
+.detail-text {
+  font-size: 28rpx;
+  line-height: 1.9;
+  color: #343432;
+}
